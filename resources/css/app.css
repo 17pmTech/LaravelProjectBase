@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    /*
+     * The app shell must never scroll horizontally as a whole. Intentional
+     * horizontal scrolling (Dashboard tables, Reports tables) happens inside
+     * their own scroll containers, never on the document itself.
+     */
+    body[data-app-shell] {
+        overflow-x: clip;
+    }
+
+    body[data-app-shell] img,
+    body[data-app-shell] svg,
+    body[data-app-shell] video {
+        max-width: 100%;
+    }
+}
+
+/*
+ * Flux positions the native-select chevron with `right .5rem center`.
+ * Some embedded WebView engines mis-paint that three-value form and draw the
+ * icon at the left edge of the control. `right center` is rendered correctly
+ * everywhere; the SVG already carries its own 8px inset, so the icon still
+ * sits the intended distance from the edge.
+ */
+select[data-flux-select-native] {
+    background-position: right center;
+}
+
+[dir="rtl"] select[data-flux-select-native] {
+    background-position: left center;
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/*
+ * Shared typography scale.
+ *
+ * The Reports module is the reference for the application's compact type
+ * scale: 12px table text and 10px badges. Applying it here keeps every Flux
+ * table and badge consistent without repeating utility classes on each page.
+ * Page titles, headings, form controls, buttons and menus keep their existing
+ * sizes so the visual hierarchy stays intact.
+ */
+[data-flux-table] [data-flux-column] {
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+[data-flux-table] [data-flux-cell],
+[data-flux-table] :where(.text-sm):not([popover] *, [data-flux-column], [data-flux-cell], [data-flux-badge]) {
+    font-size: 0.75rem;
+    line-height: 1.375;
+}
+
+[data-flux-table] [data-flux-badge],
+[data-flux-badge] {
+    font-size: 0.625rem;
+    line-height: 1rem;
+}
+
+/*
+ * Small-screen density pass. Tables keep their structure but expand naturally
+ * in the vertical direction; only horizontal scrolling remains. Headings,
+ * card copy, controls, menus and modal copy tighten up. Everything at md and
+ * above keeps the existing scale and spacing.
+ */
+@media (max-width: 767px) {
+    body[data-app-shell] [data-flux-main] {
+        padding: 1rem;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    body[data-app-shell] h1[data-flux-heading],
+    body[data-app-shell] [data-flux-heading].text-2xl {
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+    }
+
+    body[data-app-shell] [data-flux-heading].text-base {
+        font-size: 0.9375rem;
+        line-height: 1.25rem;
+    }
+
+    body[data-app-shell] [data-flux-heading].text-sm {
+        font-size: 0.8125rem;
+        line-height: 1.125rem;
+    }
+
+    body[data-app-shell] [data-flux-subheading] {
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    body[data-app-shell] [data-flux-table] [data-flux-column],
+    body[data-app-shell] [data-flux-table] [data-flux-cell],
+    body[data-app-shell] [data-flux-table] :where(.text-sm):not([popover] *, [data-flux-column], [data-flux-cell], [data-flux-badge]) {
+        font-size: 0.6875rem;
+        line-height: 1rem;
+    }
+
+    body[data-app-shell] [data-flux-table] [data-flux-badge],
+    body[data-app-shell] [data-flux-badge],
+    body[data-app-shell] [data-flux-menu-item] {
+        font-size: 0.625rem;
+        line-height: 0.875rem;
+    }
+
+    body[data-app-shell] [data-flux-control],
+    body[data-app-shell] [data-flux-button],
+    body[data-app-shell] [data-flux-label],
+    body[data-app-shell] [data-flux-text],
+    body[data-app-shell] [data-flux-menu-heading] {
+        font-size: 0.75rem;
+        line-height: 1rem;
+    }
+
+    body[data-app-shell] [data-flux-modal-content] [data-flux-heading] {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+
+    body[data-app-shell] ui-table-scroll-area {
+        height: auto !important;
+        max-height: none !important;
+        overflow-x: auto !important;
+        overflow-y: visible !important;
+        overscroll-behavior: auto;
+    }
+
+    body[data-app-shell] .grid > * {
+        min-width: 0;
+    }
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
